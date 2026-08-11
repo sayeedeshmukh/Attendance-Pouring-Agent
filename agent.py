@@ -1,7 +1,6 @@
 from langgraph.graph import StateGraph, END
 
 from state import AgentState
-
 from nodes import read_document
 
 

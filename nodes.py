@@ -1,5 +1,6 @@
 import os
 import json
+
 from dotenv import load_dotenv
 from google import genai
 
@@ -58,7 +59,6 @@ def read_document(state: AgentState):
     print("\nGemini response:")
     print(response.text)
 
-    # Remove markdown code fences if Gemini adds them
     text = response.text.strip()
 
     if text.startswith("```json"):
@@ -69,10 +69,8 @@ def read_document(state: AgentState):
 
     text = text.strip()
 
-    # Convert Gemini's JSON text into Python dictionary
     data = json.loads(text)
 
-    # Put Gemini's information into LangGraph State
     state["student_name"] = data["student_name"]
     state["document_type"] = data["document_type"]
     state["start_date"] = data["start_date"]
@@ -80,3 +78,4 @@ def read_document(state: AgentState):
     state["leave_days"] = data["leave_days"]
 
     return state
+

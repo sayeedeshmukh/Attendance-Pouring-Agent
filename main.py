@@ -15,19 +15,11 @@ initial_state = {
 
     "end_date": "",
 
-    "leave_days": 0,
-
-    "recommendation": "",
-
-    "reason": ""
+    "leave_days": 0
 }
 
 
 result = graph.invoke(initial_state)
 
-
-print("\n========================")
-print("FINAL STATE")
-print("========================")
 
 print(result)

@@ -11,6 +11,3 @@ class AgentState(TypedDict):
     start_date: str
     end_date: str
     leave_days: int
-
-    recommendation: str
-    reason: str
